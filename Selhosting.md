@@ -15,7 +15,7 @@ These dependencies are/will be at least:
   - Any other dependencies causing problems are unforeseen problems. Development is being done on either latest stable, or recent nightly.
     - Please open an issue if certain Rust versions above the MSRV cause problems.
     - Build automation to ensure a working environment might be added in the future, feel free to help!
-- Proper build system tooling
+- Proper build system tooling (`x86_64-pc-windows-gnu` and `x86_64-unknown-linux-gnu` toolchains have been tested)
 - Access to any dependencies of dependencies. This includes being able to build `libsqlite-sys` and `sqlite3`.
   - Dependencies should resolve their own dependencies
   - Development is being done in an [MSYS2 environment](https://www.msys2.org/) and that has not caused any conflicts yet.
