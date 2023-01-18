@@ -10,33 +10,34 @@ at the same time might interfere with the response time and general usability.
 ## Dependencies ##
 In order to self-host Zwei there are a few dependencies that need to be met.
 These dependencies are/will be at least:  
-- Python version 3.5.3 or higher (for discord.py);
-- [`discord.py`](https://github.com/Rapptz/discord.py) and all of its dependencies
-	- Please note that when using music or voice modules,
-	[`discord.py[voice]`](https://github.com/Rapptz/discord.py) is required instead;
-	- As well as [ffmpeg](https://ffmpeg.org/) for the music components.
-- [sqlite3](https://sqlite.org/index.html) for databases (optional);
-- [`asqlite`](https://github.com/Rapptz/asqlite) for the Database code (optional);
-- [`apscheduler`](https://apscheduler.readthedocs.io/en/stable/index.html) for
-remind and repeat functionality;
+- Rust toolchain v1.59. With some effort Serenity supports 1.53, see their [MSRV policy](https://github.com/serenity-rs/serenity#msrv-policy);
+  - It's recommended to install through [Rustup, see rust-lang.org](https://www.rust-lang.org/tools/install)
+  - Any other dependencies causing problems are unforeseen problems. Development is being done on either latest stable, or recent nightly.
+    - Please open an issue if certain Rust versions above the MSRV cause problems.
+    - Build automation to ensure a working environment might be added in the future, feel free to help!
+- Proper build system tooling
+- Access to any dependencies of dependencies. This includes being able to build `libsqlite-sys` and `sqlite3`.
+  - Dependencies should resolve their own dependencies
+  - Development is being done in an [MSYS2 environment](https://www.msys2.org/) and that has not caused any conflicts yet.
 
 In order to host the bot yourself, make sure to have all dependencies on your PATH
 or in the root directory of the bot so it can find it properly. You might want to
 set the path to certain files in variables instead; look at the dependency's guides
-in order to solve this properly.  
-**Note**: For Windows, most dependencies will be downloaded when you install it and
-added as a DLL or similar. For UNIX-like and MacOS systems, solving the dependencies
-may require more effort. Good luck!
+in order to solve this properly.
 
-Once all of the dependencies have been met, the bot can be started by simply running
-the main file. The exact filename is to be determined, but it'll probably be `main.py`.  
-**It's recommended to do this from a command line** in order to get any error output, as
-Zwei was written with the intention of not exiting or breaking when an exception is
-raised, but rather try and continue the components that still work. In the event of a
-breaking problem, this will most probably halt and exit during startup.
-If you wish to capture output to a file, run `python main.py 2>&1 >> output.log`.
+Assuming you have a working environment, running Zwei should be as simple as `cargo run --release` for an optimized build.
+If you plan to update, it's recommended to run relevant git commands prior to restarting the bot. This is because pulling in changes should not
+interfere with the running process, so downtime should be minimal between runs.
+If you wish to move Zwei elsewhere on the system, move `target/release/zwei_bot[.exe]` and any other files emitted during the build, as well as the `data` folder and all of its contents to the new directory. You should be able to run the binary just like any other program. The directory should look something like
+```
+- Zwei/
+  |- data/
+    |- config.json
+    |- Zwei.sdb  <- will be created if missing
+  |- zwei_bot[.exe]
+  |- ...
+```
 
 ## Disclaimer ##
-_The development team is not responsible for any problems, damages or expenses
-that may occur when selfhosting, as the release versions of the bot are stable
-and working on the developers' systems._
+_The development team is not responsible for any problems, damages or expenses that may occur when selfhosting._  
+_We do not take payment or donations. If you wish to help, please contribute using Issues or through Pull Requests!_
